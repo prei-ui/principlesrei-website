@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no,address=no,email=no,date=no">
+<title>Principles REI | Metro Atlanta Real Estate Investors</title>
+<meta name="description" content="Principles REI buys, renovates and sells homes across metro Atlanta, working with agents, buyers and investors.">
+<link rel="icon" href="/logo-icon.png">
+<link rel="preload" href="/prei/geist.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Geist";src:url(/prei/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#08121C;--navy:#0D1B2A;--navy2:#1E3A5F;--blue:#68A1BB;--blue2:#8FBFD4;--cream:#F4EFE6;--paper:#FBF9F5;--tx:#0D1B2A;--mu:#566270;--dim:#8A94A0;--ln:rgba(13,27,42,.12);--lnd:rgba(244,239,230,.14);--out:cubic-bezier(.23,1,.32,1);--w:1240px;--pad:clamp(20px,4vw,40px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--ink)}
+body{background:var(--ink);color:var(--cream);font-family:"Geist",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;font-feature-settings:"zero" 0;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button,a,input,select,textarea{touch-action:manipulation}
+h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
+.kick{display:block;font-size:12.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:50px;padding:0 24px;border-radius:99px;background:var(--cream);color:var(--navy);font-size:15.5px;font-weight:500;white-space:nowrap;transition:transform .18s var(--out),background-color .2s ease}
+.btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:#fff}}
+.w{opacity:var(--o,1)}
+
+/* top bar */
+nav.top{position:fixed;inset:0 0 auto 0;z-index:50;transition:background-color .35s ease,box-shadow .35s ease}
+nav.top .in{display:flex;align-items:center;justify-content:space-between;height:72px;padding:0 clamp(20px,4vw,44px)}
+nav.top img{height:36px;width:auto}
+nav.top .ld{display:none}
+nav.top .r{display:flex;align-items:center;gap:30px;font-size:15px;color:var(--cream)}
+nav.top .r a.t{opacity:.82;transition:opacity .2s ease}
+nav.top .btn{height:42px;padding:0 20px;font-size:14.5px}
+nav.top.solid{background:rgba(8,18,28,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--lnd)}
+nav.top.light{background:rgba(244,239,230,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--ln)}
+nav.top.light .ll{display:none}nav.top.light .ld{display:block}
+nav.top.light .r{color:var(--navy)}nav.top.light .btn{background:var(--navy);color:var(--cream)}
+@media (hover:hover) and (pointer:fine){nav.top .r a.t:hover{opacity:1}}
+
+/* the film: holds still while you scroll through it */
+.film{position:relative;height:1600vh;background:var(--ink)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pin::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%,rgba(30,58,95,.5),transparent 62%);pointer-events:none}
+.intro{position:absolute;left:0;right:0;top:clamp(92px,13svh,132px);text-align:center;padding:0 22px;z-index:3;will-change:transform,opacity}
+.intro h1{font-size:clamp(36px,5.3vw,76px);margin-top:16px}
+.intro h1 em{font-style:normal;color:var(--blue2)}
+.intro p{max-width:640px;margin:18px auto 0;font-size:clamp(15.5px,1.25vw,18px);color:rgba(244,239,230,.74);text-wrap:balance}
+.stage{position:relative;z-index:2;will-change:transform;transform-origin:50% 50%}
+.card{position:relative;border-radius:22px;overflow:hidden;background:#101c28;box-shadow:0 50px 120px -40px rgba(0,0,0,.85),0 0 0 1px rgba(244,239,230,.08)}
+.card .poster,.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.card video{visibility:hidden;transform:scale(var(--z,1));will-change:transform}
+/* inspection call-outs on the opening picture; gone the moment you scroll */
+.insp{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;border-radius:inherit;transition:opacity .22s ease}
+.insp.off{opacity:0}
+.insp .sweep{position:absolute;top:0;bottom:0;left:0;width:16%;background:linear-gradient(90deg,transparent,rgba(143,191,212,.2) 70%,rgba(244,239,230,.7) 98.5%,transparent);transform:translateX(-110%)}
+.insp.go .sweep{animation:sweep 2.1s cubic-bezier(.45,0,.3,1) .35s forwards}
+@keyframes sweep{to{transform:translateX(640%)}}
+.tg{position:absolute;left:calc(var(--x)*100%);top:calc(var(--y)*100%);width:0;height:0;opacity:0;transform:scale(var(--inv,1))}
+.insp.go .tg{animation:tgin .65s var(--out) var(--d,0s) forwards}
+@keyframes tgin{from{opacity:0;transform:scale(calc(var(--inv,1)*.4))}to{opacity:1;transform:scale(var(--inv,1))}}
+.tg::before{content:"";position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--cream);box-shadow:0 0 0 4px rgba(8,18,28,.45)}
+.tg::after{content:"";position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 2px var(--blue2);animation:ping 2.4s ease-out var(--d,0s) infinite}
+.tg b{position:absolute;display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:13px;font-weight:500;letter-spacing:0;padding:7px 13px 7px 9px;border-radius:99px;background:rgba(8,18,28,.86);color:var(--cream);box-shadow:0 0 0 1px rgba(244,239,230,.16) inset,0 10px 24px -10px rgba(0,0,0,.6)}
+.tg b svg{width:15px;height:15px;fill:none;stroke:var(--blue2);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tg.r b{left:15px;top:-16px}.tg.l b{right:15px;top:-16px}.tg.u b{left:0;bottom:15px;transform:translateX(-50%)}.tg.d b{left:0;top:15px;transform:translateX(-50%)}
+.rm .insp{display:none}
+/* closing title over the last shot */
+.fin{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;visibility:hidden}
+.fin::before{content:"";position:absolute;inset:0;background:radial-gradient(85% 75% at 50% 50%,rgba(4,10,16,.66),rgba(4,10,16,.3));opacity:var(--q,0)}
+.fin>*{position:relative}
+.fin .kick{color:var(--blue2);opacity:var(--a,0);transform:translateY(calc((1 - var(--a,0))*10px))}
+.fin .ck{width:clamp(46px,6vw,92px);height:clamp(46px,6vw,92px);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;margin-bottom:clamp(10px,1.4vw,20px);transform:rotate(-90deg) scale(var(--cs,1))}
+.fin .ck circle{stroke:var(--cream);stroke-dasharray:1;stroke-dashoffset:var(--c1,1)}
+.fin .ck path{stroke:var(--blue2);stroke-width:4.5;stroke-dasharray:1;stroke-dashoffset:var(--c2,1);transform:rotate(90deg);transform-origin:40px 40px}
+.fin h2{font-size:clamp(34px,7.4vw,128px);letter-spacing:-.05em;line-height:.95;margin-top:clamp(10px,1.4vw,20px)}
+.fin .mw{display:inline-block;overflow:hidden;padding:0 .04em .1em;vertical-align:top}
+.fin .mw i{display:inline-block;font-style:normal;transform:translateY(var(--y,112%));will-change:transform}
+.fin .mw+.mw i{color:var(--blue2)}
+.fin .ln{display:block;width:min(260px,42%);height:2px;border-radius:2px;background:var(--cream);margin:clamp(12px,1.8vw,26px) auto 0;transform:scaleX(var(--l,0))}
+.fin p{margin-top:clamp(12px,1.6vw,22px);font-size:clamp(15px,1.4vw,20px);color:rgba(244,239,230,.9);opacity:var(--b,0)}
+.fin .fb{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(14px,2vw,26px);opacity:var(--b,0);transform:translateY(calc((1 - var(--b,0))*14px))}
+.btn.ghost{background:rgba(8,18,28,.4);color:var(--cream);box-shadow:0 0 0 1px rgba(244,239,230,.45) inset}
+@media (hover:hover) and (pointer:fine){.btn.ghost:hover{background:rgba(8,18,28,.7)}}
+.rm .fin{display:none}
+.pp{position:absolute;left:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,26px);z-index:2;width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.52);box-shadow:0 0 0 1px rgba(244,239,230,.1) inset;display:grid;place-items:center;transition:background-color .2s ease,transform .18s var(--out)}
+.pp:active{transform:scale(.94)}
+.pp svg{width:18px;height:18px;fill:var(--cream)}
+.pp .pl{display:none}.pp.paused .pl{display:block}.pp.paused .pa{display:none}
+@media (hover:hover) and (pointer:fine){.pp:hover{background:rgba(0,0,0,.72)}}
+.rm .pp{display:none}
+
+.cap{position:absolute;left:clamp(16px,2.4vw,34px);top:clamp(16px,2.4vw,34px);z-index:2;max-width:min(70%,560px);padding:clamp(14px,1.5vw,22px) clamp(18px,1.9vw,28px) clamp(16px,1.7vw,24px);border-radius:16px;background:rgba(0,0,0,.52);box-shadow:0 0 0 1px rgba(244,239,230,.08) inset}
+.rm .cap{opacity:1!important}
+.cap .kick{color:var(--blue2);transition:opacity .3s ease}
+.cap b{display:block;font-size:clamp(20px,2.3vw,34px);font-weight:500;letter-spacing:-.03em;line-height:1.1;margin-top:8px;transition:opacity .3s ease,transform .45s var(--out)}
+.cap.sw .kick,.cap.sw b{opacity:0}.cap.sw b{transform:translateY(8px)}
+.ail{position:absolute;right:clamp(14px,2vw,28px);bottom:clamp(16px,2.4vw,32px);z-index:2;font-size:11.5px;letter-spacing:.04em;color:rgba(244,239,230,.78);padding:6px 11px;border-radius:99px;background:rgba(4,10,16,.58)}
+.load{position:absolute;left:0;right:0;top:0;height:2px;z-index:3;background:rgba(244,239,230,.1);transition:opacity .6s ease .3s}
+.load i{display:block;height:100%;width:100%;background:var(--blue2);transform-origin:0 50%;transform:scaleX(0);transition:transform .3s ease}
+.load.done{opacity:0}
+.rail{position:absolute;left:0;right:0;bottom:clamp(14px,2.6svh,26px);z-index:3;display:flex;justify-content:center;gap:6px;padding:0 150px;opacity:0;transition:opacity .5s ease}
+.rail.on{opacity:1}
+.rail button{position:relative;flex:1;max-width:150px;padding:14px 0 0;text-align:left;font-size:11.5px;letter-spacing:.05em;color:rgba(244,239,230,.45);transition:color .3s ease;white-space:nowrap}
+.rail button::before,.rail button::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;border-radius:2px;background:rgba(244,239,230,.16)}
+.rail button::after{background:var(--cream);transform-origin:0 50%;transform:scaleX(var(--f,0))}
+.rail button.on{color:var(--cream)}
+.cue{pointer-events:none;white-space:nowrap;position:absolute;left:50%;bottom:clamp(18px,3.4svh,34px);transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.06em;color:rgba(244,239,230,.8);will-change:opacity}
+.cue svg{width:15px;height:15px;animation:bob 1.9s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+.skip{position:absolute;right:clamp(20px,4vw,44px);bottom:clamp(6px,1.6svh,16px);z-index:4;font-size:13px;color:rgba(244,239,230,.6);padding:12px 0;opacity:0;pointer-events:none;transition:opacity .4s ease}
+.skip.on{opacity:1;pointer-events:auto}
+
+/* what you just watched */
+.say{padding:clamp(90px,12vw,170px) 0 clamp(70px,9vw,120px);scroll-margin-top:40px}
+.say .big{font-size:clamp(27px,3.9vw,56px);font-weight:500;letter-spacing:-.035em;line-height:1.12;max-width:1080px;margin-top:22px;text-wrap:pretty}
+.say .big .w.hl{color:var(--blue2)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(44px,6vw,84px)}
+.fact{position:relative;border-radius:20px;padding:26px 26px 28px;background:linear-gradient(180deg,rgba(244,239,230,.06),rgba(244,239,230,.02));box-shadow:0 0 0 1px var(--lnd) inset;overflow:hidden}
+.fact svg{width:40px;height:40px;fill:none;stroke:var(--blue2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.fact svg *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s var(--out) .25s}
+.fact.in svg *{stroke-dashoffset:0}
+.fact h3{font-size:21px;margin-top:20px}
+.fact p{font-size:15.5px;color:rgba(244,239,230,.7);margin-top:8px}
+.fact i{position:absolute;right:22px;top:22px;font-style:normal;font-size:12px;letter-spacing:.14em;color:rgba(244,239,230,.4)}
+
+/* real photos: they travel sideways as you scroll down */
+.gal{position:relative;scroll-margin-top:0}
+.gpin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3.4svh,40px);padding-top:72px;padding-bottom:20px}
+.ghead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;width:100%}
+.ghead h2{font-size:clamp(30px,4.2vw,60px);margin-top:12px}
+.ghead p{color:rgba(244,239,230,.68);margin-top:10px;font-size:15.5px}
+.gnum{font-size:15px;color:rgba(244,239,230,.7);white-space:nowrap;display:flex;align-items:baseline;gap:8px}
+.gnum b{font-size:clamp(30px,3.4vw,48px);font-weight:500;letter-spacing:-.03em;color:var(--cream);min-width:1.3em;text-align:right}
+.gtrack{display:flex;gap:clamp(12px,1.5vw,22px);padding:0 max(var(--pad),calc((100vw - var(--w))/2 + var(--pad)));will-change:transform}
+.ph{flex:none;height:min(62svh,680px);aspect-ratio:3/2;position:relative;border-radius:20px;overflow:hidden;background:#16263a;transform:scale(var(--s,.92));opacity:var(--op,.55);will-change:transform,opacity}
+.ph img{position:absolute;left:-7%;top:0;width:114%;max-width:none;height:100%;object-fit:cover;transform:translate3d(var(--px,0),0,0);user-select:none;-webkit-user-drag:none}
+.ph figcaption{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;padding:8px 13px;border-radius:99px;background:rgba(8,18,28,.74)}
+.ph figcaption span{color:rgba(244,239,230,.55);font-weight:400}
+.gfoot{width:100%;display:flex;align-items:center;gap:22px}
+.gfoot .bar{flex:1;height:2px;background:rgba(244,239,230,.14);border-radius:2px;overflow:hidden}
+.gfoot .bar i{display:block;height:100%;width:100%;background:var(--blue2);transform-origin:0 50%;transform:scaleX(0)}
+.real{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:rgba(244,239,230,.7);white-space:nowrap}
+.real i{width:7px;height:7px;border-radius:50%;background:#6FD3A3;box-shadow:0 0 0 4px rgba(111,211,163,.16)}
+
+/* where we work: a line map that draws itself */
+.where{padding:clamp(70px,9vw,130px) 0 clamp(80px,10vw,140px);overflow:hidden}
+.wg{display:grid;grid-template-columns:.72fr 1.35fr;gap:clamp(24px,4vw,70px);align-items:center}
+.where h2{font-size:clamp(34px,4.6vw,66px);margin-top:14px}
+.where .lead{color:rgba(244,239,230,.72);margin-top:16px;max-width:430px}
+.lgd{list-style:none;margin-top:28px;display:grid;gap:12px;font-size:15px;color:rgba(244,239,230,.82)}
+.lgd li{display:flex;align-items:center;gap:12px}
+.lgd i{flex:none;width:34px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--blue2),var(--cream))}
+.lgd i.l2{width:12px;height:12px;border-radius:50%;background:var(--cream);margin:0 11px;box-shadow:0 0 0 5px rgba(143,191,212,.28)}
+.mpw{position:relative}
+.mp{display:block;width:100%;height:auto;overflow:visible;font-family:"Geist",system-ui,sans-serif}
+.mp .gr{opacity:0;transition:opacity 1.2s ease}
+.mp .hw{stroke:rgba(244,239,230,.3);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.9s var(--out) var(--d,0s)}
+.mp .lp,.mp .lpg{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s cubic-bezier(.6,0,.2,1) .7s}
+.mp .lpg{opacity:.55}
+.mp .rd text{font-size:11px;letter-spacing:.12em;fill:rgba(244,239,230,.42);opacity:0;transition:opacity .8s ease 1.4s}
+.mp .run{opacity:0;transition:opacity .8s ease 3s}
+.mp .ctr circle{fill:var(--cream)}.mp .ctr text{font-size:17px;font-weight:500;fill:var(--cream)}
+.mp .ctr,.mp .pl{opacity:0;transform:scale(.6);transform-box:fill-box;transform-origin:center;transition:opacity .6s ease var(--d,1.1s),transform .8s var(--out) var(--d,1.1s)}
+.mp .pl circle{fill:var(--ink);stroke:rgba(244,239,230,.7);stroke-width:1.6}.mp .pl text{font-size:13px;fill:rgba(244,239,230,.72)}
+.mp .pin{opacity:0;transition:opacity .7s ease 2.7s}
+.mp .pin>circle{fill:var(--cream)}.mp .pin line{stroke:var(--cream);stroke-width:1.5}
+.mp .pin rect{fill:var(--cream)}.mp .pin text{font-size:13.5px;font-weight:500;fill:var(--navy)}.mp .pin text.k{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;fill:var(--navy2);font-weight:500}
+.mp .pin .pr{fill:none;stroke:var(--blue2);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ping 2.6s ease-out infinite}
+.mp .pin .p2{animation-delay:1.3s}
+@keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(3.4);opacity:0}}
+.mp.in .gr{opacity:1}.mp.in .hw,.mp.in .lp,.mp.in .lpg{stroke-dashoffset:0}.mp.in .rd text,.mp.in .run,.mp.in .pin{opacity:1}.mp.in .ctr,.mp.in .pl{opacity:1;transform:none}
+.rm .mp .run{display:none}.rm .mp .pr{animation:none;opacity:0}
+/* exits */
+.how{background:var(--cream);color:var(--tx);padding:clamp(84px,11vw,150px) 0;scroll-margin-top:0}
+.how h2{font-size:clamp(34px,4.6vw,64px);margin-top:14px}
+.how .sub{color:var(--mu);margin-top:14px;max-width:560px}
+.exits{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:clamp(44px,6vw,80px);padding-top:38px}
+.xline{position:absolute;left:0;right:0;top:0;height:2px;background:var(--ln);border-radius:2px}
+.xline i{position:absolute;inset:0;background:var(--navy2);transform-origin:0 50%;transform:scaleX(var(--xp,0));border-radius:2px}
+.ex{position:relative;border-radius:20px;background:#fff;padding:26px;box-shadow:0 1px 0 rgba(13,27,42,.04),0 24px 50px -36px rgba(13,27,42,.3);opacity:.4;transform:translateY(16px);transition:opacity .6s ease,transform .8s var(--out),box-shadow .3s ease}
+.ex.lit{opacity:1;transform:none}
+.ex .nd{position:absolute;left:26px;top:-45px;width:16px;height:16px;border-radius:50%;background:var(--cream);box-shadow:0 0 0 2px rgba(13,27,42,.2) inset;transition:background-color .4s ease,box-shadow .4s ease,transform .5s var(--out)}
+.ex.lit .nd{background:var(--navy2);box-shadow:0 0 0 2px var(--navy2) inset,0 0 0 6px rgba(104,161,187,.28);transform:scale(1.1)}
+.ex .ic{width:58px;height:58px;border-radius:16px;background:var(--navy);display:grid;place-items:center}
+.ex svg{width:32px;height:32px;fill:none;stroke:var(--cream);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ex svg *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s var(--out) .15s}
+.ex.lit svg *{stroke-dashoffset:0}
+.ex small{position:absolute;right:24px;top:26px;font-size:12px;letter-spacing:.14em;color:var(--dim)}
+.ex h3{font-size:23px;margin-top:26px}
+.ex p{color:var(--mu);font-size:15.5px;margin-top:9px}
+@media (hover:hover) and (pointer:fine){.ex.lit:hover{transform:translateY(-5px);box-shadow:0 1px 0 rgba(13,27,42,.04),0 34px 60px -34px rgba(13,27,42,.42)}}
+
+/* work with us */
+.partner{padding:clamp(84px,11vw,150px) 0;scroll-margin-top:0}
+.partner h2{font-size:clamp(34px,4.4vw,60px);margin-top:14px}
+.partner .lead{color:rgba(244,239,230,.72);margin-top:16px;max-width:520px}
+.who{display:grid;grid-template-columns:1fr 1.05fr;margin-top:clamp(36px,5vw,60px);border-radius:26px;overflow:hidden;background:#0E1D2D;box-shadow:0 0 0 1px var(--lnd) inset}
+.who .pic{position:relative;min-height:600px;overflow:hidden}
+.who .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .6s ease,transform 1.1s var(--out)}
+.who .pic img.on{opacity:1;transform:none}
+.who .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(8,18,28,.8))}
+.who .pic figcaption{position:absolute;left:22px;right:22px;bottom:20px;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:rgba(244,239,230,.82)}
+.who .form{padding:clamp(22px,3.2vw,44px)}
+.seg{position:relative;display:inline-flex;padding:4px;border-radius:99px;background:rgba(244,239,230,.08)}
+.seg button{position:relative;z-index:1;height:44px;padding:0 20px;border-radius:99px;font-size:14.5px;color:rgba(244,239,230,.72);white-space:nowrap;transition:color .25s ease}
+.seg button[aria-selected=true]{color:var(--navy)}
+.seg .pill{position:absolute;top:4px;bottom:4px;left:0;width:10px;border-radius:99px;background:var(--cream);transition:transform .35s var(--out),width .35s var(--out)}
+.pane{display:none;margin-top:28px}
+.pane.on{display:block;animation:rise .45s var(--out)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.pane h3{font-size:clamp(23px,2.3vw,31px)}
+.pane .s{color:rgba(244,239,230,.68);margin-top:8px;font-size:15.5px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.f{display:block}.f.wd2{grid-column:1/-1}
+.f span{display:block;font-size:13px;color:rgba(244,239,230,.62);margin-bottom:7px}
+.f input,.f select,.f textarea{width:100%;height:50px;padding:0 14px;border-radius:12px;border:1px solid var(--lnd);background:rgba(8,18,28,.55);color:var(--cream);font:400 16px "Geist",system-ui,sans-serif;outline:none;transition:border-color .2s ease,background-color .2s ease}
+.f textarea{height:92px;padding:12px 14px;resize:vertical}
+.f select{appearance:none;-webkit-appearance:none}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--blue2);background:rgba(8,18,28,.8)}
+.pane .btn{width:100%;margin-top:20px}
+.ok{display:none;text-align:center;padding:70px 6px}
+.ok.on{display:block;animation:rise .5s var(--out)}
+.ok svg{width:54px;height:54px;fill:none;stroke:var(--blue2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 18px}
+.ok svg *{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s var(--out) .15s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ok p{color:rgba(244,239,230,.7);margin-top:10px}.ok small{display:block;margin-top:14px;font-size:13px;color:rgba(244,239,230,.5)}
+footer{color:rgba(244,239,230,.62);border-top:1px solid var(--lnd);padding:34px 0 44px;font-size:14px}
+footer .in{display:flex;justify-content:space-between;gap:16px 30px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--cream);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(244,239,230,.35)}
+footer .fine{margin-top:18px;font-size:12.5px;color:rgba(244,239,230,.42);max-width:820px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--out),transform .9s var(--out)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:860px){
+ body{font-size:16px}
+ nav.top .in{height:62px}nav.top img{height:30px}nav.top .r{gap:0}nav.top .r a.t{display:none}
+ .film{height:1330vh}
+ .card{border-radius:16px}
+ .fin p{display:none}.fin h2{font-size:33px}.fin .ck{width:34px;height:34px;margin-bottom:6px}.fin .kick{font-size:10px}.fin .btn{height:40px;padding:0 15px;font-size:13.5px}.fin .fb{gap:8px}
+ .tg.ph0 b{display:none}.tg b{font-size:11.5px;padding:5px 10px 5px 7px;gap:5px}.tg b svg{width:12px;height:12px}
+ .cap{left:10px;top:10px;max-width:calc(100% - 20px);padding:10px 14px 12px;border-radius:12px}.cap .kick{font-size:10.5px}.cap b{font-size:18px;margin-top:5px}
+ .ail{bottom:10px;right:10px;font-size:10px;padding:5px 9px}
+ .rail{gap:4px;padding:0 20px;bottom:58px}.rail button{font-size:0;padding-top:8px}
+ .skip{right:auto;left:50%;transform:translateX(-50%);bottom:8px}
+ .facts{grid-template-columns:1fr}
+ .gpin{padding-top:62px}
+ .ghead p{display:none}
+ .ph{height:auto;width:84vw;aspect-ratio:4/3;border-radius:16px}
+ .gfoot{flex-direction:column-reverse;align-items:stretch;gap:14px}.gfoot .bar{flex:none;width:100%}
+ .wg{grid-template-columns:1fr}.mpw{margin:0 -14px}.mp .rd{display:none}.mp .pl text{font-size:23px}.mp .ctr text{font-size:27px}.mp .pl circle{r:6px}.mp .pin>g{transform:translate(508px,190px) scale(1.7)}
+ .exits{grid-template-columns:1fr;padding-top:0;padding-left:38px;gap:14px}
+ .xline{left:8px;right:auto;top:6px;bottom:6px;width:2px;height:auto}
+ .xline i{transform-origin:50% 0;transform:scaleY(var(--xp,0))}
+ .ex{padding:22px}.ex .nd{left:-37px;top:42px}.ex h3{margin-top:20px}
+ .who{grid-template-columns:1fr}.who .pic{min-height:0;height:230px}
+ .seg{display:flex}.seg button{flex:auto;padding:0 6px;font-size:13px}
+ .fg{grid-template-columns:1fr}
+ .ok{padding:40px 6px}
+}
+.rm .film{height:auto}.rm .pin{position:relative;height:auto;padding:150px 0 60px;flex-direction:column;gap:34px}.rm .intro{position:static}.rm .cue,.rm .rail,.rm .skip{display:none}
+.rm .rv{opacity:1;transform:none}.rm .gpin{position:relative;height:auto;padding:90px 0 40px}.rm .gtrack{overflow-x:auto}.rm .ph{--s:1;--op:1}.rm .ex{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<nav class="top" id="nav"><div class="in">
+ <a href="#top" aria-label="Principles REI Home"><img class="ll" src="/prei/logo-on-dark.png" width="801" height="171" alt="Principles REI"><img class="ld" src="/prei/logo-on-light.png" width="801" height="171" alt="Principles REI"></a>
+ <div class="r"><a class="t" href="#work">Our Work</a><a class="t" href="#how">How We Work</a><a class="btn" href="#partner">Work With Us</a></div>
+</div></nav>
+
+<main id="top">
+<section class="film" id="film"><div class="pin" id="pin">
+ <div class="intro" id="intro">
+  <span class="kick">Metro Atlanta Real Estate Investors</span>
+  <h1>We Turn Tired Houses Into <em>Homes Again.</em></h1>
+  <p>Principles REI buys, renovates and sells homes across metro Atlanta, working with agents, buyers and investors along the way.</p>
+ </div>
+ <div class="stage" id="stage"><div class="card" id="card">
+  <div class="load" id="load"><i></i></div>
+  <img class="poster" id="poster" alt="A dated brick home before its renovation">
+  <video id="vf" muted playsinline preload="auto" disablepictureinpicture aria-label="A film of a dated brick home being renovated, then a walk through the finished home: front door, great room, kitchen and back yard."></video>
+  <video id="vr" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+  <div class="cap" id="cap"><span class="kick" id="capk">Before</span><b id="capb">Every Home Starts Somewhere.</b></div>
+  <span class="ail">AI Film of a Real Project</span>
+  <div class="insp" id="insp" aria-hidden="true"><i class="sweep"></i></div>
+  <div class="fin" id="fin"><svg class="ck" viewBox="0 0 80 80" aria-hidden="true"><circle pathLength="1" cx="40" cy="40" r="35"/><path pathLength="1" d="M25 41.5l10.5 10.5L56 30"/></svg><span class="kick">Stone Mountain, Georgia</span><h2><span class="mw"><i>Project</i></span> <span class="mw"><i>Complete.</i></span></h2><span class="ln"></span><p>Renovated and sold by Principles REI in 2026.</p><div class="fb"><a class="btn" href="#work">See the Real Photos</a><a class="btn ghost" href="#partner">Work With Us</a></div></div>
+ </div></div>
+ <a class="skip" id="skip" href="#story">Skip the Film</a>
+ <div class="cue" id="cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>Scroll to Watch the Renovation</div>
+ <div class="rail" id="rail"></div>
+</div></section>
+
+<section class="say" id="story"><div class="wrap">
+ <span class="kick rv">About This Film</span>
+ <p class="big wd" id="big">That was a real Principles REI renovation in <span class="hl">Stone Mountain, Georgia.</span> We turned its photos into a film with AI. <span class="hl">The photos below are the real, finished home.</span></p>
+ <div class="facts">
+  <div class="fact rv"><i>01</i><svg viewBox="0 0 48 48"><path pathLength="1" d="M7 23L24 9l17 14v17H7z"/><path pathLength="1" d="M19 40V28h10v12"/></svg><h3>Real Home</h3><p>Bought, renovated and sold by Principles REI in 2026.</p></div>
+  <div class="fact rv"><i>02</i><svg viewBox="0 0 48 48"><rect pathLength="1" x="6" y="11" width="36" height="26" rx="4"/><path pathLength="1" d="M20 18.5v11l10-5.5z"/></svg><h3>AI Film</h3><p>Made from photos of the project. Furniture, lighting and a few finishes are illustrative.</p></div>
+  <div class="fact rv"><i>03</i><svg viewBox="0 0 48 48"><rect pathLength="1" x="6" y="10" width="36" height="28" rx="4"/><path pathLength="1" d="M6 32l10-9 8 7 7-6 11 9"/><circle pathLength="1" cx="32" cy="18" r="3"/></svg><h3>Real Photos</h3><p>The gallery below is the finished home as it was listed.</p></div>
+ </div>
+</div></section>
+
+<section class="gal" id="work"><div class="gpin" id="gpin">
+ <div class="wrap ghead"><div><span class="kick">A Recent Project</span><h2>The Real Home, Finished.</h2><p>Stone Mountain, Georgia. Renovated and sold in 2026.</p></div><div class="gnum"><b id="gn">01</b>/ 09</div></div>
+ <div class="gtrack" id="gtrack"><figure class="ph"><img src="/prei/photos/00.jpg" alt="Front at Dusk" draggable="false" decoding="async"><figcaption>Front at Dusk<span>01</span></figcaption></figure><figure class="ph"><img src="/prei/photos/01.jpg" alt="Front Elevation" draggable="false" decoding="async"><figcaption>Front Elevation<span>02</span></figcaption></figure><figure class="ph"><img src="/prei/photos/02.jpg" alt="Front Entry" draggable="false" decoding="async"><figcaption>Front Entry<span>03</span></figcaption></figure><figure class="ph"><img src="/prei/photos/03.jpg" alt="Kitchen" draggable="false" decoding="async"><figcaption>Kitchen<span>04</span></figcaption></figure><figure class="ph"><img src="/prei/photos/04.jpg" alt="Kitchen Range Wall" draggable="false" decoding="async"><figcaption>Kitchen Range Wall<span>05</span></figcaption></figure><figure class="ph"><img src="/prei/photos/05.jpg" alt="Kitchen Island" draggable="false" decoding="async"><figcaption>Kitchen Island<span>06</span></figcaption></figure><figure class="ph"><img src="/prei/photos/06.jpg" alt="Primary Bath" draggable="false" decoding="async"><figcaption>Primary Bath<span>07</span></figcaption></figure><figure class="ph"><img src="/prei/photos/07.jpg" alt="Primary Vanity" draggable="false" decoding="async"><figcaption>Primary Vanity<span>08</span></figcaption></figure><figure class="ph"><img src="/prei/photos/08.jpg" alt="Back Deck" draggable="false" decoding="async"><figcaption>Back Deck<span>09</span></figcaption></figure></div>
+ <div class="wrap gfoot"><div class="bar"><i id="gbar"></i></div><span class="real"><i></i>Real Photos of a Finished Principles REI Project</span></div>
+</div></section>
+
+<section class="where" id="where"><div class="wrap wg">
+ <div><span class="kick rv">Where We Work</span><h2 class="wd">Metro Atlanta Is Home.</h2><p class="lead rv">We buy, renovate and sell homes inside the perimeter and well beyond it.</p>
+  <ul class="lgd rv"><li><i class="l1"></i>I-285, the Perimeter</li><li><i class="l2"></i>A Recent Project in Stone Mountain</li></ul></div>
+ <div class="mpw"><svg class="mp" id="mp" viewBox="0 0 720 640" role="img" aria-label="A stylized map of metro Atlanta: the I-285 perimeter loop, the interstates that cross it, and the towns around it, with Stone Mountain marked as a recent project.">
+<defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FBFD4"/><stop offset="1" stop-color="#F4EFE6"/></linearGradient><pattern id="gd" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="1.2" fill="rgba(244,239,230,.13)"/></pattern><radialGradient id="fd"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="mk"><rect width="720" height="640" fill="url(#fd)"/></mask><filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+<rect class="gr" width="720" height="640" fill="url(#gd)" mask="url(#mk)"/>
+<g class="hws" fill="none" stroke-linecap="round">
+<path class="hw" pathLength="1" style="--d:.1s" d="M20 338C140 345 250 330 340 322C440 314 560 330 700 322"/>
+<path class="hw" pathLength="1" style="--d:.25s" d="M150 40C200 120 280 220 330 290C345 312 345 330 350 360C360 440 420 540 470 620"/>
+<path class="hw" pathLength="1" style="--d:.4s" d="M110 590C200 520 290 420 335 350C345 330 345 312 352 290C400 210 520 120 640 50"/>
+<path class="hw" pathLength="1" style="--d:.55s" d="M372 232C380 170 395 100 400 20"/>
+</g>
+<g class="rd"><text x="34" y="330">I-20</text><text x="158" y="62">I-75</text><text x="598" y="62">I-85</text><text x="408" y="34">GA 400</text><text x="212" y="238">I-285</text></g>
+<path class="lpg" pathLength="1" d="M340 196C402 196 452 250 452 318C452 386 402 440 340 440C278 440 228 386 228 318C228 250 278 196 340 196Z" fill="none" stroke="url(#lg)" stroke-width="9" filter="url(#gl)"/>
+<path class="lp" pathLength="1" d="M340 196C402 196 452 250 452 318C452 386 402 440 340 440C278 440 228 386 228 318C228 250 278 196 340 196Z" fill="none" stroke="url(#lg)" stroke-width="3.5" stroke-linecap="round"/>
+<circle class="run" r="4.5" fill="#F4EFE6"><animateMotion dur="16s" repeatCount="indefinite" path="M340 196C402 196 452 250 452 318C452 386 402 440 340 440C278 440 228 386 228 318C228 250 278 196 340 196Z"/></circle>
+<g class="ctr"><circle cx="340" cy="320" r="6"/><text x="340" y="302" text-anchor="middle">Atlanta</text></g>
+<g class="pl" style="--d:1.50s"><circle cx="196" cy="176" r="4"/><text x="207" y="180" text-anchor="start">Marietta</text></g><g class="pl" style="--d:1.59s"><circle cx="400" cy="66" r="4"/><text x="411" y="70" text-anchor="start">Alpharetta</text></g><g class="pl" style="--d:1.68s"><circle cx="580" cy="126" r="4"/><text x="569" y="130" text-anchor="end">Lawrenceville</text></g><g class="pl" style="--d:1.77s"><circle cx="412" cy="318" r="4"/><text x="423" y="322" text-anchor="start">Decatur</text></g><g class="pl" style="--d:1.86s"><circle cx="592" cy="402" r="4"/><text x="581" y="406" text-anchor="end">Conyers</text></g><g class="pl" style="--d:1.95s"><circle cx="452" cy="596" r="4"/><text x="463" y="600" text-anchor="start">McDonough</text></g><g class="pl" style="--d:2.04s"><circle cx="280" cy="582" r="4"/><text x="291" y="586" text-anchor="start">Fayetteville</text></g><g class="pl" style="--d:2.13s"><circle cx="100" cy="345" r="4"/><text x="100" y="333" text-anchor="middle">Douglasville</text></g>
+<g class="pin"><circle class="pr" cx="508" cy="272" r="10"/><circle class="pr p2" cx="508" cy="272" r="10"/><circle cx="508" cy="272" r="6.5"/><line x1="508" y1="262" x2="508" y2="226"/><g transform="translate(508 206)"><rect x="-76" y="-20" width="152" height="40" rx="20"/><text y="-3" text-anchor="middle" class="k">Recent Project</text><text y="12" text-anchor="middle">Stone Mountain</text></g></g>
+</svg></div>
+</div></section>
+
+<section class="how" id="how" data-nav="light"><div class="wrap">
+ <span class="kick rv">How We Work</span><h2 class="wd">The Right Exit for Every House.</h2><p class="sub rv">Every house is different, so we keep four ways to finish a deal.</p>
+ <div class="exits" id="exits"><div class="xline" aria-hidden="true"><i></i></div>
+  <article class="ex"><span class="nd"></span><small>01</small><div class="ic"><svg viewBox="0 0 48 48"><rect pathLength="1" x="6" y="10" width="14" height="28" rx="3"/><path pathLength="1" d="M24 24h18"/><path pathLength="1" d="M35 17l7 7-7 7"/></svg></div><h3>Wholesale</h3><p>We put the house under contract and pass it to a buyer from our list.</p></article>
+  <article class="ex"><span class="nd"></span><small>02</small><div class="ic"><svg viewBox="0 0 48 48"><path pathLength="1" d="M8 22l16-13 16 13v18H8z"/><path pathLength="1" d="M20 40V28h8v12"/></svg></div><h3>Fix and Flip</h3><p>We buy, renovate and sell the finished home to a new owner.</p></article>
+  <article class="ex"><span class="nd"></span><small>03</small><div class="ic"><svg viewBox="0 0 48 48"><circle pathLength="1" cx="17" cy="18" r="6"/><circle pathLength="1" cx="33" cy="18" r="6"/><path pathLength="1" d="M6 40c1-7 6-11 11-11s8 2 9 5"/><path pathLength="1" d="M22 34c1-3 5-5 11-5 5 0 10 4 11 11"/></svg></div><h3>Novation</h3><p>We partner with the owner to prepare the home and sell it on the open market.</p></article>
+  <article class="ex"><span class="nd"></span><small>04</small><div class="ic"><svg viewBox="0 0 48 48"><path pathLength="1" d="M40 24a16 16 0 1 1-5-11.6"/><path pathLength="1" d="M36 6v7h-7"/><path pathLength="1" d="M16 25l8-7 8 7v8H16z"/></svg></div><h3>BRRRR</h3><p>Buy, renovate, rent, refinance and repeat. We keep the home as a long-term rental.</p></article>
+ </div>
+</div></section>
+
+<section class="partner" id="partner"><div class="wrap">
+ <span class="kick rv">Work With Us</span><h2 class="wd">Agent, Buyer or Investor? Start Here.</h2><p class="lead rv">Tell us which one you are and we’ll point you to the right person on our team.</p>
+ <div class="who rv">
+  <figure class="pic" id="pic"><img class="on" src="https://images.unsplash.com/photo-1714836982299-7a3b6930e2f5?auto=format&fit=crop&w=1500&h=1900&q=80" alt="The front porch and steps of a house" data-c="Photo: Clay Banks, Unsplash" data-p="" loading="lazy"><img src="https://images.unsplash.com/photo-1702494600481-043a92b6271e?auto=format&fit=crop&w=1500&h=1900&q=80" alt="The Atlanta skyline seen across the lake in Piedmont Park" data-c="Photo: Terry Granger, Unsplash" data-p="Atlanta, Georgia" loading="lazy"><img src="https://images.unsplash.com/photo-1704742950992-9815a104820c?auto=format&fit=crop&w=1500&h=1900&q=80" alt="A room mid-renovation, framed in new lumber" data-c="Photo: Taylor Heery, Unsplash" data-p="" loading="lazy"><figcaption><span id="pplace"></span><span id="pcred">Photo: Clay Banks, Unsplash</span></figcaption></figure>
+  <div class="form">
+   <div class="seg" role="tablist" id="seg"><span class="pill" id="pill"></span><button type="button" role="tab" aria-selected="true" data-t="0">I’m an Agent</button><button type="button" role="tab" aria-selected="false" data-t="1">I’m a Buyer</button><button type="button" role="tab" aria-selected="false" data-t="2">I Want to Invest</button></div>
+   <form class="pane on" data-p="0" novalidate><h3>Get a Cash Offer for Your Client.</h3><p class="s">Send us the property and we’ll come back with a cash offer your client can compare.</p>
+    <div class="fg"><label class="f"><span>Your Name</span><input autocomplete="name"></label><label class="f"><span>Phone</span><input type="tel" autocomplete="tel"></label><label class="f wd2"><span>Email</span><input type="email" autocomplete="email"></label><label class="f wd2"><span>Property Address</span><input autocomplete="off"></label><label class="f wd2"><span>Anything We Should Know</span><textarea></textarea></label></div>
+    <button class="btn" type="submit">Request a Cash Offer</button></form>
+   <form class="pane" data-p="1" novalidate><h3>Join Our Buyer List.</h3><p class="s">Tell us where you buy and we’ll reach out when a property fits.</p>
+    <div class="fg"><label class="f"><span>Your Name</span><input autocomplete="name"></label><label class="f"><span>Phone</span><input type="tel" autocomplete="tel"></label><label class="f wd2"><span>Email</span><input type="email" autocomplete="email"></label><label class="f"><span>Areas You Buy In</span><input></label><label class="f"><span>Price Range</span><select><option>Under $200K</option><option>$200K to $350K</option><option>$350K to $500K</option><option>$500K and Up</option></select></label></div>
+    <button class="btn" type="submit">Join the Buyer List</button></form>
+   <form class="pane" data-p="2" novalidate><h3>Invest in Our Projects.</h3><p class="s">Tell us a little about you and we’ll walk you through how our projects are funded.</p>
+    <div class="fg"><label class="f"><span>Your Name</span><input autocomplete="name"></label><label class="f"><span>Phone</span><input type="tel" autocomplete="tel"></label><label class="f wd2"><span>Email</span><input type="email" autocomplete="email"></label><label class="f wd2"><span>Amount You’re Considering</span><select><option>Under $50K</option><option>$50K to $150K</option><option>$150K to $500K</option><option>$500K and Up</option></select></label></div>
+    <button class="btn" type="submit">Talk to Our Team</button></form>
+   <div class="ok" id="ok" role="status"><svg viewBox="0 0 48 48"><circle pathLength="1" cx="24" cy="24" r="19"/><path pathLength="1" d="M15 24.5l6.5 6.5L33 18"/></svg><h3>Thanks. We’ll Be in Touch.</h3><p>Someone from our team will reach out soon.</p><small>This form isn’t connected yet. Nothing was sent.</small></div>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><div class="in"><span>© 2026 Principles REI · Metro Atlanta, Georgia</span><span>Selling your own home? Visit <a href="https://instapadoffer.com">Instapad Offer</a>.</span></div>
+<p class="fine">The renovation film is an AI visualization of a real Principles REI project. Furniture, lighting and some finishes in the film are illustrative. The Stone Mountain photos are real.</p></div></footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},RM=matchMedia('(prefers-reduced-motion:reduce)').matches,TOUCH=matchMedia('(pointer:coarse)').matches;
+if(RM)document.documentElement.classList.add('rm');
+function cl(v){return v<0?0:v>1?1:v}
+function ss(a,b,v){v=cl((v-a)/(b-a));return v*v*(3-2*v)}
+function pad(i){return ('000'+i).slice(-4)}
+var PH=matchMedia('(max-width:860px)').matches,AR=PH?4/3:2560/1450,FPS=24,SEG=[["before", 121], ["reno", 117], ["drive", 191], ["door", 119], ["great", 191], ["hall", 191], ["kitchen", 111], ["back", 109], ["turn", 119], ["yard", 191]],M={},LEN={},acc=0;
+SEG.forEach(function(s){M[s[0]]=acc/FPS;LEN[s[0]]=s[1]/FPS;acc+=s[1]});var D=acc/FPS;
+function at(n,f){return M[n]+LEN[n]*f}
+
+/* ---------- chapters, by time in the film ---------- */
+var CH=[{k:'Before',t:'Every Home Starts Somewhere.',a:0},{k:'Renovation',t:'Then the Work Begins.',a:at('reno',.07)},{k:'Finished',t:'Same House. Whole New Story.',a:at('reno',.84)},{k:'Step Inside',t:'Come On In.',a:M.door},{k:'Great Room',t:'Room to Gather.',a:at('great',.28)},{k:'Kitchen',t:'A Kitchen Worth Cooking In.',a:at('kitchen',.27)},{k:'Back Yard',t:'Home Again.',a:at('yard',.53)}];
+CH.forEach(function(c){c.p=c.a/D});CH.forEach(function(c,i){c.e=i<CH.length-1?CH[i+1].p:1});
+var XC={k:'Great Room',t:'And Out to the Deck.',p:at('turn',.3)/D};
+
+/* ---------- the film is a real video. Scrolling sets where it should be; it plays there at whatever speed keeps up ---------- */
+var vf=$('vf'),vr=$('vr'),poster=$('poster'),ready={f:false,r:false},active='f',pending=null,TESTV=/[?&]webm/.test(location.search);
+var SRC=TESTV?{f:'/prei/film/test-f.webm',r:'/prei/film/test-r.webm'}:{f:'/prei/film/film-'+(PH?'m':'d')+'.mp4',r:'/prei/film/film-'+(PH?'m':'d')+'-rev.mp4'};
+poster.src=RM?'/prei/film/finished-d.jpg':'/prei/film/poster-'+(PH?'m':'d')+'.jpg';
+function getVideo(key,el,share,done){var bar=$('load').firstElementChild;
+ fetch(SRC[key]).then(function(r){if(!r.ok)throw 0;var tot=+r.headers.get('content-length')||0;if(!r.body||!tot)return r.blob();var rd=r.body.getReader(),parts=[],got=0;
+   return (function pump(){return rd.read().then(function(x){if(x.done)return new Blob(parts,{type:r.headers.get('content-type')||'video/mp4'});parts.push(x.value);got+=x.value.length;bar.style.transform='scaleX('+(share[0]+share[1]*got/tot)+')';return pump()})})()})
+ .then(function(b){el.addEventListener('loadeddata',function(){ready[key]=true;if(done)done()},{once:true});el.src=URL.createObjectURL(b);el.load()})
+ .catch(function(){el.addEventListener('loadeddata',function(){ready[key]=true;if(done)done()},{once:true});el.src=SRC[key];el.load()})}
+function startFilm(){if(RM)return;getVideo('f',vf,[0,.6],function(){vf.style.visibility='visible';kick();getVideo('r',vr,[.6,.4],function(){$('load').classList.add('done')})})}
+function filmTime(){return active==='f'?vf.currentTime:D-vr.currentTime}
+function swap(to,c){pending=to;var a=active==='f'?vf:vr,b=to==='f'?vf:vr,t=Math.max(0,Math.min(D-.03,to==='f'?c:D-c));a.pause();
+ function done(){b.removeEventListener('seeked',done);b.style.visibility='visible';a.style.visibility='hidden';active=to;pending=null;kick()}
+ if(Math.abs(b.currentTime-t)<.02&&!b.seeking)done();else{b.addEventListener('seeked',done);b.currentTime=t}}
+/* returns true while the film still has somewhere to go */
+function drive(T){if(!ready.f)return false;if(pending)return true;T=Math.max(0,Math.min(D-.05,T));
+ var v=active==='f'?vf:vr,c=filmTime(),err=T-c,mag=Math.abs(err);
+ if(mag<.035){if(!v.paused)v.pause();return false}
+ var need=err>0?'f':'r';
+ if(need==='r'&&!ready.r){if(!vf.paused)vf.pause();if(!vf.seeking)vf.currentTime=T;return true}
+ if(mag>6){if(!v.paused)v.pause();if(!v.seeking)v.currentTime=active==='f'?T:D-T;return true}
+ if(need!==active){swap(need,c);return true}
+ var rate=Math.min(8,Math.max(.5,mag*3.2));if(Math.abs(v.playbackRate-rate)>rate*.06)v.playbackRate=rate;
+ if(v.paused){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}return true}
+function kick(){if(!raf)raf=requestAnimationFrame(frame)}
+/* what the walk-through of this house turned up: label, where on the picture, which side the label sits, shown on phones */
+var insp=$('insp'),TAGS=[['Replace Windows',.445,.405,'l',0],['New Roof',.53,.315,'u',1],['New Garage Doors',.30,.60,'d',1],['Replace Door',.585,.555,'d',0],['Repaint',.69,.45,'r',0],['Clean Up',.42,.80,'r',0],['Landscape',.80,.70,'u',1]];
+if(!RM){TAGS.forEach(function(g){var x=PH?(g[1]-.122)/.756:g[1],e=document.createElement('span');e.className='tg '+g[3]+(g[4]?'':' ph0');e.style.setProperty('--x',x.toFixed(4));e.style.setProperty('--y',g[2]);e.style.setProperty('--d',(.45+1.75*Math.max(0,Math.min(1,x))).toFixed(2)+'s');
+  e.innerHTML='<b><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'+g[0]+'</b>';insp.appendChild(e)});
+ var goInsp=function(){setTimeout(function(){insp.classList.add('go')},350)};if(poster.complete&&poster.naturalWidth)goInsp();else poster.addEventListener('load',goInsp)}
+
+/* ---------- layout: the picture starts smaller under the headline, then fills the screen ---------- */
+var raf=0,film=$('film'),pin=$('pin'),stage=$('stage'),card=$('card'),intro=$('intro'),cue=$('cue'),rail=$('rail'),skip=$('skip'),nav=$('nav'),s0=1,y0=0,VH=innerHeight,lastW=0;
+function size(){var vw=innerWidth,vh=VH=pin.clientHeight||innerHeight,ph=vw<=860,padX=ph?12:Math.max(28,vw*.03),top=ph?74:86,bot=ph?44:74,capH=0;lastW=vw;
+ var w=Math.min(vw-padX*2,(vh-top-bot-capH*2)*AR,1760),h=w/AR;card.style.width=w+'px';card.style.height=h+'px';
+ card.style.setProperty('--inv','1');if(RM){stage.style.transform='';return}
+ var ih=intro.offsetHeight,itop=intro.offsetTop,gap=ph?22:34,free=vh-(itop+ih+gap)-(ph?54:64)-capH*.6;
+ s0=Math.max(.34,Math.min(.8,free/h));y0=(itop+ih+gap)+h*s0/2-vh/2;card.style.setProperty('--inv',(1/s0).toFixed(3))}
+function setcap(c){var cap=$('cap'),key=c.k+c.t;if(cap.dataset.k===key)return;cap.dataset.k=key;cap.classList.add('sw');setTimeout(function(){$('capk').textContent=c.k;$('capb').textContent=c.t;cap.classList.remove('sw')},RM?0:240)}
+var capOn=1,OPEN=.065,FEND=.9,fin=$('fin'),finQ=-1;
+CH.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c.k;b.setAttribute('aria-label','Go to '+c.k);b.onclick=function(){scrollTo({top:G.filmTop+(G.filmH-VH)*(OPEN+(FEND-OPEN)*Math.min(1,c.p+.004)),behavior:'auto'})};rail.appendChild(b);c.b=b});
+
+/* ---------- one loop drives everything that follows the scroll. Positions are measured once, never while scrolling ---------- */
+var tgt=0,s1=0,sm=0,last=0,capEl=$('cap');
+var gal=$('work'),gpin=$('gpin'),gtr=$('gtrack'),figs=[].slice.call(gtr.children),gt=0,g1=0,gs=0,travel=0,gn=$('gn'),gbar=$('gbar');
+var WD=[],exits=$('exits'),exs=[].slice.call(exits.querySelectorAll('.ex')),how=$('how'),mp=$('mp');
+function words(el){var out=[];(function walk(node,hl){[].slice.call(node.childNodes).forEach(function(n){if(n.nodeType===3){var fr=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){fr.appendChild(document.createTextNode(w));return}var sp=document.createElement('span');sp.className='w'+(hl?' hl':'');sp.textContent=w;fr.appendChild(sp);out.push(sp)});node.replaceChild(fr,n)}else walk(n,n.classList.contains('hl'))})})(el,false);return out}
+[].slice.call(document.querySelectorAll('.wd')).forEach(function(h){WD.push({h:h,w:words(h),big:h.id==='big',p:-1})});
+var G={};
+function top(el){return el.getBoundingClientRect().top+scrollY}
+function measure(){G.vw=innerWidth;G.vh=innerHeight;G.col=G.vw<=860;
+ G.filmTop=top(film);G.filmH=film.offsetHeight;
+ if(RM)gal.style.height='';else{travel=Math.max(0,gtr.scrollWidth-gtr.clientWidth);gal.style.height=Math.round(gpin.offsetHeight+travel*.85)+'px'}
+ G.galTop=top(gal);G.galH=gal.offsetHeight;G.gpinH=gpin.offsetHeight;G.fig=figs.map(function(f){return f.offsetLeft+f.offsetWidth/2});
+ WD.forEach(function(o){o.top=top(o.h);o.ht=o.h.offsetHeight;o.p=-1});
+ G.exTop=top(exits);G.exH=exits.offsetHeight;G.exs=exs.map(function(e){return (e.offsetTop+50)/Math.max(1,exits.offsetHeight)});
+ G.howTop=top(how);G.howH=how.offsetHeight}
+function read(){var y=scrollY;tgt=cl((y-G.filmTop)/Math.max(1,G.filmH-VH));gt=cl((y-G.galTop)/Math.max(1,G.galH-G.gpinH));
+ var mode='';if(y+36>G.filmTop+G.filmH){mode=(y+36>G.howTop&&y+36<G.howTop+G.howH)?'light':'solid'}
+ if(nav.dataset.m!==mode){nav.dataset.m=mode;nav.classList.toggle('solid',mode==='solid');nav.classList.toggle('light',mode==='light')}
+ G.y=y;kick()}
+function frame(t){raf=0;t=t||performance.now();var dt=Math.min(50,t-(last||t-16));last=t;var moving=false,y=G.y,vh=G.vh;
+ /* two soft followers in a row: motion eases in and out instead of lurching with each wheel tick */
+ if(RM){s1=sm=tgt;g1=gs=gt}else{var k=1-Math.pow(.0004,dt/1000);s1=tgt;sm+=(tgt-sm)*k;g1=gt;gs+=(gt-gs)*k;
+  if(Math.abs(tgt-sm)<.00002&&Math.abs(tgt-s1)<.00002){s1=sm=tgt}else moving=true;if(Math.abs(gt-gs)<.0001&&Math.abs(gt-g1)<.0001){g1=gs=gt}else moving=true}
+ if(!RM){var io2=tgt>.0012;if(io2!==G.io){G.io=io2;insp.classList.toggle('off',io2)}var o=ss(0,OPEN,sm),P=cl((tgt-OPEN)/(FEND-OPEN)),q=cl((sm-FEND-.008)/(1-FEND-.03));
+  if(y<G.filmTop+G.filmH+vh){var oe=ss(.16,1,o),sc=s0+(1-s0)*oe;stage.style.transform='translate3d(0,'+(y0*(1-oe)).toFixed(1)+'px,0) scale('+sc.toFixed(4)+')';capEl.style.opacity=(ss(.72,1,o)*capOn).toFixed(3);
+   intro.style.opacity=(1-ss(0,.26,o)).toFixed(3);intro.style.transform='translate3d(0,'+(-70*o).toFixed(1)+'px,0)';intro.style.pointerEvents=o>.2?'none':'';
+   cue.style.opacity=(1-ss(0,.3,o)).toFixed(3);rail.classList.toggle('on',o>.9);skip.classList.toggle('on',o>.9&&P<.97)}
+  if(q!==finQ){finQ=q;fin.style.visibility=q>0?'visible':'hidden';fin.style.pointerEvents=q>.8?'':'none';var fs=fin.style;fs.setProperty('--q',ss(0,.5,q).toFixed(3));fs.setProperty('--a',ss(.18,.45,q).toFixed(3));fs.setProperty('--c1',(1-ss(.03,.34,q)).toFixed(3));fs.setProperty('--c2',(1-ss(.3,.52,q)).toFixed(3));fs.setProperty('--cs',(1+.12*Math.sin(Math.PI*ss(.44,.62,q))).toFixed(3));fs.setProperty('--l',ss(.6,.88,q).toFixed(3));fs.setProperty('--b',ss(.7,.97,q).toFixed(3));
+   var ws=fin.querySelectorAll('.mw i');ws[0].style.setProperty('--y',(112*(1-ss(.26,.6,q))).toFixed(1)+'%');ws[1].style.setProperty('--y',(112*(1-ss(.38,.74,q))).toFixed(1)+'%');card.style.setProperty('--z',(1+.06*ss(0,1,q)).toFixed(4))}
+  if(drive(P*D))moving=true;
+  if(ready.f){var Pf=filmTime()/D,ci=0;CH.forEach(function(c,i){if(Pf>=c.p-.002)ci=i});
+   CH.forEach(function(c,i){c.b.style.setProperty('--f',cl((Pf-c.p)/Math.max(.0001,c.e-c.p)).toFixed(3));c.b.classList.toggle('on',i===ci)});
+   var cw=ci===6?0:1;if(cw!==capOn){capOn=cw;capEl.style.transition='opacity .35s ease';capEl.style.opacity=capOn}if(ci<6)setcap(ci===5&&Pf>=XC.p?XC:CH[ci])}}
+ /* photos */
+ if(!RM&&y+vh>G.galTop-200&&y<G.galTop+G.galH+200){var vw=G.vw,mid=vw/2,x=gs*travel;gtr.style.transform='translate3d('+(-x).toFixed(1)+'px,0,0)';
+  figs.forEach(function(f,i){var d=(G.fig[i]-x-mid)/vw,ad=Math.abs(d);if(ad<1.3){f.style.setProperty('--s',(1-.09*Math.min(1,ad*1.6)).toFixed(4));f.style.setProperty('--op',(1-.5*Math.min(1,ad*1.5)).toFixed(3));f.style.setProperty('--px',(-d*5).toFixed(2)+'%')}});
+  var lab=('0'+(Math.round(gs*(figs.length-1))+1)).slice(-2);if(gn.textContent!==lab)gn.textContent=lab;gbar.style.transform='scaleX('+gs.toFixed(4)+')'}
+ /* headings that light up word by word */
+ WD.forEach(function(o2){var tp=o2.top-y;if(tp+o2.ht<-200||tp>vh+200)return;var p=RM?1:cl((vh*(o2.big?.82:.9)-tp)/(o2.big?Math.max(vh*.55,o2.ht*1.1):vh*.4));if(Math.abs(p-o2.p)<.002)return;o2.p=p;var n=o2.w.length;o2.w.forEach(function(sp,j){sp.style.setProperty('--o',(.18+.82*cl(p*(n+2)-j)).toFixed(3))})});
+ /* the exits line */
+ var et=G.exTop-y;if(et<vh+100&&et+G.exH>-100){var xp=RM?1:G.col?cl((vh*.72-et)/Math.max(1,G.exH)):cl((vh*.84-et)/(vh*.5));if(xp!==G.xp){G.xp=xp;exits.style.setProperty('--xp',xp.toFixed(3));exs.forEach(function(e,j){e.classList.toggle('lit',xp>=(G.col?G.exs[j]:j/4+.06))})}}
+ filmMoving=moving;if(moving)raf=requestAnimationFrame(frame);else last=0}
+var DBG=/[?&]debug/.test(location.search);
+if(DBG){var hud=document.createElement('div');hud.style.cssText='position:fixed;left:10px;top:80px;z-index:99;font:12px/1.5 ui-monospace,Menlo,monospace;background:rgba(0,0,0,.82);color:#9fe;padding:10px 12px;border-radius:8px;white-space:pre;pointer-events:none';document.body.appendChild(hud);
+ setInterval(function(){var v=active==='f'?vf:vr,q=v.getVideoPlaybackQuality?v.getVideoPlaybackQuality():{};hud.textContent='Film: '+(ready.f?'loaded':'loading')+' / reverse '+(ready.r?'loaded':'loading')+'   '+(active==='f'?'forward':'reverse')+(v.paused?' (paused)':' at '+v.playbackRate.toFixed(1)+'x')+'\nTime: '+(ready.f?filmTime().toFixed(1):'0')+' of '+D.toFixed(1)+' s   Dropped: '+(q.droppedVideoFrames||0)+' of '+(q.totalVideoFrames||0)},400)}
+var filmMoving=false;
+function relayout(){size();measure();read()}
+addEventListener('scroll',read,{passive:true});
+addEventListener('resize',function(){if(TOUCH&&innerWidth===lastW)return;relayout()});
+if(RM){$('capk').textContent='Finished';$('capb').textContent='A Real Principles REI Renovation.'}
+relayout();startFilm();
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(relayout);addEventListener('load',relayout);
+
+/* ---------- in-page links glide instead of jumping ---------- */
+[].slice.call(document.querySelectorAll('a[href^="#"]')).forEach(function(a){a.addEventListener('click',function(e){var el=document.querySelector(a.getAttribute('href'));if(!el)return;e.preventDefault();scrollTo({top:scrollY+el.getBoundingClientRect().top,behavior:RM?'auto':'smooth'})})});
+
+/* ---------- form: one audience at a time ---------- */
+var seg=$('seg'),tabs=[].slice.call(seg.querySelectorAll('button')),pill=$('pill'),panes=[].slice.call(document.querySelectorAll('.pane')),pics=[].slice.call($('pic').querySelectorAll('img')),ok=$('ok');
+function movePill(){var b=seg.querySelector('[aria-selected=true]');pill.style.width=b.offsetWidth+'px';pill.style.transform='translateX('+b.offsetLeft+'px)'}
+tabs.forEach(function(b){b.onclick=function(){var t=b.dataset.t;tabs.forEach(function(x){x.setAttribute('aria-selected',x===b)});ok.classList.remove('on');panes.forEach(function(p){p.classList.toggle('on',p.dataset.p===t)});pics.forEach(function(p,i){p.classList.toggle('on',i==t)});$('pcred').textContent=pics[t].getAttribute('data-c');$('pplace').textContent=pics[t].getAttribute('data-p');movePill()}});
+panes.forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();panes.forEach(function(x){x.classList.remove('on')});ok.classList.add('on')})});
+movePill();addEventListener('resize',movePill);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(movePill);
+
+/* ---------- pieces rise into view ---------- */
+var rv=[].slice.call(document.querySelectorAll('.rv'));
+if(RM||!('IntersectionObserver' in window))mp.classList.add('in');else new IntersectionObserver(function(es,ob){if(es[0].isIntersecting){mp.classList.add('in');ob.disconnect()}},{threshold:.35}).observe(mp);
+if(RM||!('IntersectionObserver' in window))rv.forEach(function(e){e.classList.add('in')});
+else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});rv.forEach(function(e){if(e.classList.contains('fact'))e.style.transitionDelay=([].indexOf.call(e.parentNode.children,e)*90)+'ms';io.observe(e)})}
+})();
+</script>
+</body>
+</html>

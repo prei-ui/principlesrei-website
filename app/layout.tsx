@@ -1,21 +1,15 @@
 import type { Metadata } from "next";
-import "./globals.css";
 
+// The home page itself is public/home.html (see next.config.ts). This layout only wraps the not-found page.
 export const metadata: Metadata = {
-  title: "Principles REI | Real Estate Investment Partner",
-  description: "Atlanta-based real estate investment company specializing in distressed properties, wholesale deals, fix & flip, and creative financing strategies.",
-  openGraph: {
-    title: "Principles REI | Real Estate Investment Partner",
-    description: "Partner with Principles REI for exclusive off-market investment opportunities across Atlanta and the Southeastern US.",
-    type: "website",
-    url: "https://principlesrei.com",
-  },
+  title: "Principles REI | Metro Atlanta Real Estate Investors",
+  description: "Principles REI buys, renovates and sells homes across metro Atlanta, working with agents, buyers and investors.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body style={{ margin: 0, background: "#08121C", color: "#F4EFE6", fontFamily: "system-ui, sans-serif" }}>{children}</body>
     </html>
   );
 }
